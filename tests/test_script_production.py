@@ -516,6 +516,20 @@ class RevisionCommandTest(TestBase):
             "%s\n\nRevision ID: %s" % (message, rev.revision)
         )
 
+    @testing.combinations(
+        "generic", "async", "multidb", "pyproject", "pyproject_async"
+    )
+    def test_included_templates_use_pep604_annotations(self, template_name):
+        template = Path(
+            util.__file__, "..", "..", "templates", template_name
+        ).resolve()
+        source = (template / "script.py.mako").read_text(encoding="utf-8")
+
+        assert "from collections.abc import Sequence" in source
+        assert "from typing import" not in source
+        for name in ("down_revision", "branch_labels", "depends_on"):
+            assert f"{name}: str | Sequence[str] | None" in source
+
     def test_create_script_splice(self):
         rev = command.revision(
             self.cfg, message="some message", head=self.b, splice=True

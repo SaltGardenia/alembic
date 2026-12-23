@@ -1,0 +1,10 @@
+.. change::
+    :tags: feature, commands
+    :tickets: 1903
+
+    Updated the bundled migration templates (``generic``, ``async``,
+    ``multidb``, ``pyproject`` and ``pyproject_async``) to use PEP 604
+    union syntax and ``collections.abc.Sequence``.  This matches the style
+    used throughout the codebase and keeps newly generated migrations from
+    tripping ``pyupgrade``-style lint rules.  Pull request courtesy
+    SaltGardenia.
